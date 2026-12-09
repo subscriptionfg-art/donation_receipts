@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#172554">
+<title>Registro contribuzioni – Offline</title>
+<style>
+:root{--ink:#172033;--muted:#667085;--line:#e4e7ec;--bg:#f4f6fa;--card:#fff;--blue:#2346a0;--blue2:#eaf0ff;--green:#087443;--red:#b42318}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:#172554;color:#fff;padding:22px max(18px,calc((100% - 1120px)/2));}
+header h1{font-size:23px;margin:0 0 4px}header p{margin:0;color:#dbe5ff;font-size:13px}
+main{max-width:1120px;margin:22px auto;padding:0 16px 40px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+button,.btn{border:0;border-radius:9px;padding:10px 14px;font:600 14px system-ui;cursor:pointer;background:var(--blue);color:#fff}
+button.secondary,.btn.secondary{background:#eef1f6;color:#25324a;border:1px solid var(--line)}
+button.danger{background:#fff0ef;color:var(--red);border:1px solid #ffd1cc}
+button:disabled{opacity:.5;cursor:not-allowed}
+.tab.active{background:var(--blue);color:white}
+.panel{display:none}.panel.active{display:block}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 2px 8px #10182808}
+.span-12{grid-column:span 12}.span-8{grid-column:span 8}.span-6{grid-column:span 6}.span-4{grid-column:span 4}
+h2{font-size:18px;margin:0 0 14px}h3{font-size:15px;margin:0 0 10px}
+label{display:block;font-size:13px;font-weight:650;margin:0 0 5px;color:#344054}
+input,select,textarea{width:100%;border:1px solid #cfd5df;border-radius:8px;padding:10px 11px;font:14px system-ui;background:white;color:var(--ink)}
+textarea{min-height:76px;resize:vertical}
+.field{margin-bottom:13px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>*{flex:1}
+.help{font-size:12px;color:var(--muted);margin-top:5px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}
+.stat small{display:block;color:var(--muted);font-size:12px}.stat strong{font-size:22px;display:block;margin-top:3px}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{color:#475467;font-size:12px;background:#f9fafb}
+.table-wrap{overflow:auto}.pill{display:inline-block;padding:3px 8px;border-radius:20px;font-size:11px;font-weight:700}.in{background:#e8f7ef;color:#087443}.out{background:#fff0ef;color:#b42318}
+.actions{display:flex;gap:6px;flex-wrap:wrap}.actions button{padding:7px 9px;font-size:12px}
+.notice{background:#eff6ff;border:1px solid #bfdbfe;color:#1e40af;border-radius:10px;padding:12px;font-size:13px;margin-bottom:16px}
+.empty{text-align:center;color:var(--muted);padding:26px}
+.hidden{display:none!important}
+footer{color:var(--muted);font-size:12px;text-align:center;padding:18px}
+@media(max-width:720px){.span-8,.span-6,.span-4{grid-column:span 12}.stats{grid-template-columns:1fr}.card{padding:14px}header{padding:18px}main{margin-top:14px}}
+@media print{header,.no-print,footer{display:none!important}body{background:#fff}#receiptPrint{display:block!important}.receipt{max-width:700px;margin:0 auto;padding:12px;color:#111;font-family:Arial,sans-serif}.receipt h1{text-align:center;font-size:23px;letter-spacing:1px;margin:0 0 4px}.receipt .sub{text-align:center;font-weight:bold;color:#8a4b08}.receipt .amount{text-align:center;font-size:27px;font-weight:bold;margin:14px 0}.receipt .line{border-top:1px solid #bbb;margin:10px 0}.receipt .sign{margin-top:28px;text-align:center}.receipt .foot{text-align:center;color:#555;font-size:10px;margin-top:18px} @page{size:A5 portrait;margin:12mm}}
+</style>
+
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#172554">
+<meta name="application-name" content="Registro contribuzioni">\n
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Contribuzioni">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+
+<link rel="icon" href="icons/icon-192.png">
+\n</head>
+<body>
+<header><h1>Registro contribuzioni</h1><p>Gestione locale di entrate, donazioni effettuate e ricevute PDF · utilizzabile offline</p></header>
+<main class="no-print">
+<div class="notice"><b>Uso locale e riservato.</b> I dati restano in questo browser e su questo dispositivo. Non vengono inviati online. Esporta periodicamente una copia di sicurezza: cancellare i dati del browser o cambiare dispositivo può eliminarli.</div>
+<div class="stats">
+ <div class="stat"><small>Contribuzioni ricevute</small><strong id="totalIn">€ 0,00</strong></div>
+ <div class="stat"><small>Donazioni effettuate</small><strong id="totalOut">€ 0,00</strong></div>
+ <div class="stat"><small>Movimenti registrati</small><strong id="count">0</strong></div>
+</div>
+<nav class="tabs">
+ <button class="tab active" data-tab="new">Nuova registrazione</button>
+ <button class="tab secondary" data-tab="list">Registro</button>
+ <button class="tab secondary" data-tab="backup">Backup e impostazioni</button>
+</nav>
+<section id="new" class="panel active">
+ <div class="card">
+  <h2 id="formTitle">Registra un movimento</h2>
+  <form id="entryForm">
+   <input type="hidden" id="editId">
+   <div class="grid">
+    <div class="span-6 field"><label for="direction">Tipo di movimento</label><select id="direction"><option value="in">Ho ricevuto una contribuzione</option><option value="out">Ho donato dei soldi a un amico</option></select></div>
+    <div class="span-6 field"><label for="date">Data</label><input id="date" type="date" required></div>
+    <div class="span-6 field"><label for="person" id="personLabel">Nome e cognome del donatore</label><input id="person" required placeholder="Nome e cognome"></div>
+    <div class="span-6 field"><label for="amount">Importo (€)</label><input id="amount" type="number" min="0.01" step="0.01" required placeholder="Es. 20,00"></div>
+    <div class="span-12 field"><label for="cause">Causale</label><textarea id="cause" required>Contribuzione volontaria per organizzazione serata 20 dicembre</textarea><div class="help">Puoi modificare la causale per ogni registrazione.</div></div>
+    <div class="span-12 row"><button type="submit" id="saveBtn">Registra e genera ricevuta</button><button type="button" class="secondary" id="resetBtn">Pulisci campi</button></div>
+   </div>
+  </form>
+ </div>
+</section>
+<section id="list" class="panel">
+ <div class="card">
+  <div class="row"><div><h2>Registro dei movimenti</h2><div class="help">Puoi riaprire, modificare o stampare ogni ricevuta.</div></div><div style="max-width:240px"><label for="filter">Filtra movimenti</label><select id="filter"><option value="all">Tutti</option><option value="in">Contribuzioni ricevute</option><option value="out">Donazioni effettuate</option></select></div></div>
+  <div class="table-wrap"><table><thead><tr><th>N.</th><th>Data</th><th>Tipo</th><th>Donatore / beneficiario</th><th>Importo</th><th>Azioni</th></tr></thead><tbody id="records"></tbody></table><div id="empty" class="empty">Nessun movimento registrato.</div></div>
+ </div>
+</section>
+<section id="backup" class="panel">
+ <div class="grid">
+  <div class="card span-6"><h2>Backup dei dati</h2><p class="help">Esporta tutte le registrazioni in un file JSON. Conservalo in un luogo sicuro e importalo per ripristinare i dati.</p><button id="exportBtn">Esporta backup</button><div class="field" style="margin-top:18px"><label for="importFile">Ripristina da backup JSON</label><input id="importFile" type="file" accept=".json,application/json"></div><button id="clearBtn" class="danger">Cancella tutte le registrazioni</button></div>
+  <div class="card span-6"><h2>Impostazioni ricevute</h2><div class="field"><label for="owner">Nome del titolare del registro</label><input id="owner" value="Francesco Grosso"></div><div class="field"><label for="defaultCause">Causale predefinita</label><textarea id="defaultCause">Contribuzione volontaria per organizzazione serata 20 dicembre</textarea></div><button id="settingsBtn">Salva impostazioni</button><p class="help">Per i movimenti in entrata il titolare è il ricevente. Per i movimenti in uscita il titolare è il donatore.</p></div>
+ </div>
+</section>
+</main>
+<section id="receiptPrint" style="display:none"></section>
+<div id="pdfActions" class="no-print" style="display:none;position:fixed;inset:0;background:#10182899;z-index:20;align-items:center;justify-content:center;padding:18px">
+ <div class="card" style="width:min(440px,100%);box-shadow:0 16px 50px #0003">
+  <h2>Ricevuta pronta</h2>
+  <p class="help" id="pdfMessage">Il PDF è stato generato.</p>
+  <div class="row" style="margin-top:16px">
+   <button id="sharePdfBtn" type="button">Condividi PDF</button>
+   <button id="downloadPdfBtn" class="secondary" type="button">Scarica PDF</button>
+  </div>
+  <button id="closePdfBtn" class="secondary" type="button" style="width:100%;margin-top:10px">Chiudi</button>
+ </div>
+</div>
+<footer class="no-print">Registro privato · Nessuna connessione o servizio online richiesto</footer>
+<script>
+(()=> {
+const KEY='registro_contribuzioni_offline_v1', SETTINGS='registro_contribuzioni_settings_v1';
+let entries=[], settings={owner:'Francesco Grosso',defaultCause:'Contribuzione volontaria per organizzazione serata 20 dicembre'};
+const $=id=>document.getElementById(id);
+const euro=n=>new Intl.NumberFormat('it-IT',{style:'currency',currency:'EUR'}).format(Number(n)||0);
+const today=()=>new Date().toISOString().slice(0,10);
+const fmtDate=s=>{if(!s)return '';const [y,m,d]=s.split('-');return `${d}/${m}/${y}`};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function load(){try{entries=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(entries))entries=[]}catch{entries=[]}try{settings={...settings,...JSON.parse(localStorage.getItem(SETTINGS)||'{}')}}catch{} $('owner').value=settings.owner;$('defaultCause').value=settings.defaultCause;$('cause').value=settings.defaultCause}
+function persist(){localStorage.setItem(KEY,JSON.stringify(entries));render()}
+function nextNo(){return String(entries.reduce((m,e)=>Math.max(m,Number(e.no)||0),0)+1).padStart(3,'0')}
+function switchTab(id){document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.tab').forEach(b=>{let a=b.dataset.tab===id;b.classList.toggle('active',a);b.classList.toggle('secondary',!a)})}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));
+function updateDirection(){let out=$('direction').value==='out';$('personLabel').textContent=out?'Nome e cognome dell’amico che riceve':'Nome e cognome del donatore';$('person').placeholder=out?'Nome e cognome dell’amico':'Nome e cognome del donatore'}
+$('direction').addEventListener('change',updateDirection);
+function clearForm(){ $('entryForm').reset();$('editId').value='';$('date').value=today();$('cause').value=settings.defaultCause;$('formTitle').textContent='Registra un movimento';$('saveBtn').textContent='Registra e genera ricevuta';updateDirection()}
+$('resetBtn').addEventListener('click',clearForm);
+let currentPdfBlob=null, currentPdfName='ricevuta.pdf';
+function pdfBytes(text){
+ const map={'€':128,'à':224,'á':225,'â':226,'ä':228,'è':232,'é':233,'ê':234,'ë':235,'ì':236,'í':237,'î':238,'ï':239,'ò':242,'ó':243,'ô':244,'ö':246,'ù':249,'ú':250,'û':251,'ü':252,'À':192,'Á':193,'È':200,'É':201,'Ì':204,'Í':205,'Ò':210,'Ó':211,'Ù':217,'Ú':218,'’':146,'“':147,'”':148,'–':150,'—':151,'·':183};
+ return [...String(text)].map(ch=>map[ch]??(ch.codePointAt(0)>=32&&ch.codePointAt(0)<=126?ch.codePointAt(0):63));
+}
+function hexText(t){return '<'+pdfBytes(t).map(b=>b.toString(16).padStart(2,'0')).join('')+'>'}
+function wrapText(t,max=76){let words=String(t||'').split(/\s+/),lines=[],line='';for(let w of words){if((line+' '+w).trim().length>max&&line){lines.push(line);line=w}else line=(line+' '+w).trim()}if(line)lines.push(line);return lines.length?lines:['']}
+function makePdf(e){
+ const out=e.direction==='out',donor=out?settings.owner:e.person,receiver=out?e.person:settings.owner;
+ const amount='€ '+Number(e.amount).toFixed(2).replace('.',',');
+ const ops=[];
+ const rect=(x,y,w,h,fill)=>ops.push(`${fill} rg ${x} ${y} ${w} ${h} re f`);
+ const line=(x1,y1,x2,y2,color='0.86 0.89 0.93')=>ops.push(`${color} RG 0.7 w ${x1} ${y1} m ${x2} ${y2} l S`);
+ const txt=(x,y,size,value,font='F1',color='0.12 0.17 0.25')=>ops.push(`BT /${font} ${size} Tf ${color} rg 1 0 0 1 ${x} ${y} Tm ${hexText(value)} Tj ET`);
+ // Header
+ rect(0,510,420,85,'0.09 0.16 0.32');
+ txt(48,555,22,'RICEVUTA','F2','1 1 1');
+ txt(48,535,9,'ATTESTAZIONE PRIVATA  |  NON FISCALE','F1','0.83 0.88 0.98');
+ txt(326,555,10,'N. '+e.no,'F2','1 1 1');
+ // Details in two balanced columns
+ txt(48,478,8,'DATA','F2','0.42 0.48 0.57');
+ txt(48,460,12,fmtDate(e.date),'F2');
+ txt(222,478,8,'RICEVUTA N.','F2','0.42 0.48 0.57');
+ txt(222,460,12,String(e.no),'F2');
+ line(48,444,372,444);
+ txt(48,423,8,'RICEVENTE','F2','0.42 0.48 0.57');
+ txt(48,405,12,receiver,'F2');
+ txt(48,379,8,'DONATORE','F2','0.42 0.48 0.57');
+ txt(48,361,12,donor,'F2');
+ line(48,344,372,344);
+ // Cause
+ txt(48,320,9,'CAUSALE','F2','0.42 0.48 0.57');
+ const causeLines=wrapText(e.cause,66);
+ let cy=299;
+ for(const ln of causeLines.slice(0,3)){txt(48,cy,11,ln);cy-=16}
+ // Amount highlight
+ rect(48,cy-66,324,52,'0.93 0.96 1');
+ txt(64,cy-34,8,out?'IMPORTO DONATO':'IMPORTO RICEVUTO','F2','0.25 0.34 0.51');
+ txt(238,cy-39,19,amount,'F2','0.09 0.16 0.32');
+ // Declaration and signature
+ let y=cy-94;
+ const declaration=out
+  ? 'Il ricevente attesta di aver ricevuto dal donatore la somma sopra indicata.'
+  : 'Il ricevente attesta di aver ricevuto la somma sopra indicata a titolo di contribuzione volontaria.';
+ for(const ln of wrapText(declaration,78)){txt(48,y,9,ln);y-=14}
+ y-=23;
+ txt(48,y,9,'FIRMA DEL RICEVENTE','F2','0.42 0.48 0.57');
+ y-=22;txt(48,y,12,receiver,'F2');
+ line(48,y-27,220,y-27,'0.55 0.60 0.68');
+ // Footer
+ line(48,48,372,48);
+ txt(48,31,7,'Documento privato di attestazione. Non valido ai fini fiscali.','F1','0.45 0.49 0.56');
+ const stream=ops.join('\n')+'\n';
+ const objs=[
+  '<< /Type /Catalog /Pages 2 0 R >>',
+  '<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
+  '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 420 595] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>',
+  '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>',
+  '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>',
+  `<< /Length ${stream.length} >>\nstream\n${stream}endstream`
+ ];
+ let pdf='%PDF-1.4\n',offsets=[0];
+ for(let i=0;i<objs.length;i++){offsets.push(pdf.length);pdf+=`${i+1} 0 obj\n${objs[i]}\nendobj\n`}
+ const xref=pdf.length;pdf+=`xref\n0 ${objs.length+1}\n0000000000 65535 f \n`;
+ for(let i=1;i<offsets.length;i++)pdf+=String(offsets[i]).padStart(10,'0')+' 00000 n \n';
+ pdf+=`trailer\n<< /Size ${objs.length+1} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`;
+ return new Blob([new Uint8Array([...pdf].map(c=>c.charCodeAt(0)))],{type:'application/pdf'});
+}
+function showPdfActions(e){
+ currentPdfBlob=makePdf(e);currentPdfName=`ricevuta_${e.no}_${e.date}.pdf`;
+ $('pdfMessage').textContent=`Ricevuta n. ${e.no} generata in PDF, pronta per essere condivisa o scaricata.`;
+ $('pdfActions').style.display='flex';
+}
+function downloadCurrentPdf(){
+ if(!currentPdfBlob)return;const url=URL.createObjectURL(currentPdfBlob),a=document.createElement('a');
+ a.href=url;a.download=currentPdfName;a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);
+}
+async function shareCurrentPdf(){
+ if(!currentPdfBlob)return;
+ const file=new File([currentPdfBlob],currentPdfName,{type:'application/pdf'});
+ if(navigator.share&&(!navigator.canShare||navigator.canShare({files:[file]}))){
+  try{await navigator.share({files:[file],title:'Ricevuta '+currentPdfName,text:'Ti invio la ricevuta in PDF.'})}
+  catch(err){if(err.name!=='AbortError')alert('Condivisione non disponibile. Puoi scaricare il PDF.')}
+ }else{
+  downloadCurrentPdf();
+  $('pdfMessage').textContent='Il browser non supporta la condivisione diretta dei file. Il PDF è stato scaricato: allegalo a un messaggio WhatsApp.';
+ }
+}
+function printEntry(e){showPdfActions(e)}
+$('sharePdfBtn').addEventListener('click',shareCurrentPdf);
+$('downloadPdfBtn').addEventListener('click',downloadCurrentPdf);
+$('closePdfBtn').addEventListener('click',()=>$('pdfActions').style.display='none');
+$('entryForm').addEventListener('submit',ev=>{ev.preventDefault();let id=$('editId').value;let old=entries.find(x=>x.id===id);let e={id:id||crypto.randomUUID(),no:old?old.no:nextNo(),direction:$('direction').value,date:$('date').value,person:$('person').value.trim(),amount:Number($('amount').value).toFixed(2),cause:$('cause').value.trim(),created:old?.created||new Date().toISOString()};if(old)entries=entries.map(x=>x.id===id?e:x);else entries.push(e);persist();clearForm();switchTab('list');printEntry(e)});
+function render(){let inSum=entries.filter(e=>e.direction==='in').reduce((s,e)=>s+Number(e.amount),0),outSum=entries.filter(e=>e.direction==='out').reduce((s,e)=>s+Number(e.amount),0);$('totalIn').textContent=euro(inSum);$('totalOut').textContent=euro(outSum);$('count').textContent=entries.length;
+let f=$('filter').value;let list=entries.filter(e=>f==='all'||e.direction===f).sort((a,b)=>b.date.localeCompare(a.date)||Number(b.no)-Number(a.no));$('records').innerHTML=list.map(e=>`<tr><td>${esc(e.no)}</td><td>${fmtDate(e.date)}</td><td><span class="pill ${e.direction}">${e.direction==='in'?'Ricevuta':'Donata'}</span></td><td>${esc(e.person)}</td><td><b>${euro(e.amount)}</b></td><td><div class="actions"><button data-action="print" data-id="${e.id}">PDF / Condividi</button><button class="secondary" data-action="edit" data-id="${e.id}">Modifica</button><button class="danger" data-action="delete" data-id="${e.id}">Elimina</button></div></td></tr>`).join('');$('empty').classList.toggle('hidden',list.length>0)}
+$('filter').addEventListener('change',render);
+$('records').addEventListener('click',ev=>{let b=ev.target.closest('button[data-action]');if(!b)return;let e=entries.find(x=>x.id===b.dataset.id);if(!e)return;if(b.dataset.action==='print')printEntry(e);if(b.dataset.action==='delete'){if(confirm(`Eliminare la registrazione n. ${e.no}?`)){entries=entries.filter(x=>x.id!==e.id);persist()}}if(b.dataset.action==='edit'){switchTab('new');$('editId').value=e.id;$('direction').value=e.direction;$('date').value=e.date;$('person').value=e.person;$('amount').value=e.amount;$('cause').value=e.cause;$('formTitle').textContent='Modifica registrazione n. '+e.no;$('saveBtn').textContent='Salva modifiche e genera ricevuta';updateDirection()}});
+$('settingsBtn').addEventListener('click',()=>{settings.owner=$('owner').value.trim()||'Francesco Grosso';settings.defaultCause=$('defaultCause').value.trim();localStorage.setItem(SETTINGS,JSON.stringify(settings));alert('Impostazioni salvate.')});
+$('exportBtn').addEventListener('click',()=>{let blob=new Blob([JSON.stringify({version:1,exportedAt:new Date().toISOString(),settings,entries},null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='backup_contribuzioni_'+today()+'.json';a.click();URL.revokeObjectURL(a.href)});
+$('importFile').addEventListener('change',async ev=>{let file=ev.target.files[0];if(!file)return;try{let data=JSON.parse(await file.text());if(!Array.isArray(data.entries))throw Error();if(!confirm('Importare il backup? Le registrazioni attuali saranno sostituite.'))return;entries=data.entries;settings={...settings,...(data.settings||{})};localStorage.setItem(SETTINGS,JSON.stringify(settings));$('owner').value=settings.owner;$('defaultCause').value=settings.defaultCause;persist();alert('Backup ripristinato.')}catch{alert('File di backup non valido.')}ev.target.value=''});
+$('clearBtn').addEventListener('click',()=>{if(confirm('ATTENZIONE: eliminare definitivamente tutte le registrazioni da questo browser? Esporta prima un backup se vuoi conservarle.')){entries=[];persist()}});
+load();$('date').value=today();updateDirection();render();
+})();
+</script>
+
+<script>
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(err => console.warn("Service worker non registrato:", err)));
+}
+</script>
+\n</body></html>
